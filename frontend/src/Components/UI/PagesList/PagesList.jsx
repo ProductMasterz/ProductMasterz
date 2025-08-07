@@ -5,6 +5,15 @@ import React from 'react'
 
 function SinglePage({item}) {
 
+    const statusStyle = {
+        padding: '3px 7px',
+        borderRadius: '5px',
+        color: 'white',
+        backgroundColor: item.status === 'published' ? 'green' : 'gray',
+        marginLeft: '10px',
+        fontSize: '12px'
+    }
+
     return (
         <div>
             <div
@@ -12,7 +21,10 @@ function SinglePage({item}) {
                 className='d-block single-page-list d-flex justify-content-between align-items-center'
             >
 
-                <h3>{item.pageUrlName}</h3>
+                <div className='d-flex align-items-center'>
+                    <h3>{item.pageUrlName}</h3>
+                    <span style={statusStyle}>{item.status}</span>
+                </div>
 
                 <div className="icons d-flex">
                     {item.langs.includes('ar') && <Link href={`/edit/${item.pageUrlName}?lang=ar`} target='_blank'> Ar</Link>}

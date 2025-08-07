@@ -27,6 +27,7 @@ const useCreatePage = () => {
           },
           navbar: navbarFormat,
           content: value,
+          status: formData.status,
       };
 
       await axios.post(`${BASIC_URL}/pages`, bodyData);

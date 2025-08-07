@@ -112,17 +112,26 @@ module.exports.getSingleArticlePageCtrl = asyncHandler(async (req, res) => {
  */
 module.exports.getAllArticlePagesCtrl = asyncHandler(async (req, res) => {
   try {
+    const isAdmin = req.user?.isAdmin;
+
+    const matchStage = isAdmin ? {} : { status: "published" };
+
     const pages = await ArticlePage.aggregate([
+      {
+        $match: matchStage,
+      },
       {
         $group: {
           _id: "$pageUrlName",
           langs: { $push: "$lang" },
+          status: { $first: "$status" },
         },
       },
       {
         $project: {
           pageUrlName: "$_id",
           langs: 1,
+          status: 1,
           _id: 0,
         },
       },
@@ -154,6 +163,7 @@ module.exports.updateArticlePageCtrl = asyncHandler(async (req, res) => {
       header,
       content,
       direction,
+      status,
     } = req.body;
     const { error } = validateUpdatePage({
       pageUrlName: newPageName,
@@ -163,6 +173,7 @@ module.exports.updateArticlePageCtrl = asyncHandler(async (req, res) => {
       navbar,
       header,
       content,
+      status,
     });
     if (error) return res.status(400).json({ message: error.message });
 
@@ -239,6 +250,7 @@ module.exports.updateArticlePageCtrl = asyncHandler(async (req, res) => {
         navbar,
         header,
         content,
+        status,
       },
       {
         new: true,

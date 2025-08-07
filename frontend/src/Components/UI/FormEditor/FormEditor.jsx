@@ -24,6 +24,11 @@ function FormEditor(props) {
                         <option value="en">en</option>
                     </select>
 
+                    <select name="status" onChange={handleInputChange} defaultValue={formData.status || 'draft'}>
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                    </select>
+
                     <select name="tabId" onChange={handleInputChange} value={formData.tabId}>
                         <option value="choose language"> navbar tap</option>
                         {data && data.map(item => (

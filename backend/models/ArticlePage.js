@@ -41,6 +41,11 @@ const ArticlePageSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  status: {
+    type: String,
+    enum: ["published", "draft"],
+    default: "draft",
+  },
 });
 
 ArticlePageSchema.index({ pageUrlName: 1, lang: 1 }, { unique: true });
@@ -67,6 +72,7 @@ function validateCreatePage(object) {
       imageUrl: Joi.string(),
     }).required(),
     content: Joi.string().required(),
+    status: Joi.string().valid("published", "draft"),
   });
   return schema.validate(object);
 }
@@ -89,6 +95,7 @@ function validateUpdatePage(object) {
       imageUrl: Joi.string(),
     }),
     content: Joi.string(),
+    status: Joi.string().valid("published", "draft"),
   });
   return schema.validate(object);
 }
